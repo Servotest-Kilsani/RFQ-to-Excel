@@ -1,0 +1,493 @@
+2026-02-23 11:46:09,663 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:01:18,974 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:01:31,001 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:01:31,002 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:01:31,003 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 12:01:31,006 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중...
+2026-02-23 12:01:31,007 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (1/3)
+2026-02-23 12:01:31,380 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+2026-02-23 12:01:31,381 - RFQ-to-Excel - INFO - 1초 후 재시도합니다...
+2026-02-23 12:01:32,392 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (2/3)
+2026-02-23 12:01:32,479 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+2026-02-23 12:01:32,479 - RFQ-to-Excel - INFO - 2초 후 재시도합니다...
+2026-02-23 12:01:34,488 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (3/3)
+2026-02-23 12:01:34,571 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+2026-02-23 12:01:34,571 - RFQ-to-Excel - CRITICAL - 최대 재시도 횟수 초과. 응답을 받을 수 없습니다.
+2026-02-23 12:01:34,571 - RFQ-to-Excel - CRITICAL - 프로세스 중 치명적인 시스템 오류 발생: Gemini API 통신 최종 실패
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\grpc\_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.INVALID_ARGUMENT
+	details = "API key not valid. Please pass a valid API key."
+	debug_error_string = "UNKNOWN:Error received from peer ipv4:142.251.119.95:443 {grpc_message:"API key not valid. Please pass a valid API key.", grpc_status:3}"
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 33, in analyze_text
+    response = self.model.generate_content(prompt)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 830, in generate_content
+    response = rpc(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.InvalidArgument: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 91, in process_rfq_workflow
+    structured_data = gemini.extract_structured_data(raw_text)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 78, in extract_structured_data
+    raw_response = self.analyze_text(prompt)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 48, in analyze_text
+    raise RuntimeError("Gemini API 통신 최종 실패") from e
+RuntimeError: Gemini API 통신 최종 실패
+2026-02-23 12:03:14,522 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:03:18,021 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:03:18,022 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:03:18,023 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 12:03:18,023 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중...
+2026-02-23 12:03:18,024 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:03:18,024 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:03:18,025 - RFQ-to-Excel - CRITICAL - 프로세스 중 치명적인 시스템 오류 발생: StorageClient.save_data() got an unexpected keyword argument 'prefix'
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 98, in process_rfq_workflow
+    storage_result = storage.save_data(
+TypeError: StorageClient.save_data() got an unexpected keyword argument 'prefix'
+2026-02-23 12:03:47,041 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:03:50,657 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:03:50,658 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:03:50,658 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 12:03:50,659 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중...
+2026-02-23 12:03:50,659 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:03:50,659 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:03:50,659 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:03:50,871 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:03:50,875 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_120350.json
+2026-02-23 12:03:50,875 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:03:50,875 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:03:51,108 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:03:51,108 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 12:03:51,109 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:03:51,110 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 12:04:43,874 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:04:51,882 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:04:51,883 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:04:51,884 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 12:04:51,884 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중...
+2026-02-23 12:04:51,885 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:04:51,885 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:04:51,885 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:04:51,918 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:04:51,926 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_120451.json
+2026-02-23 12:04:51,937 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:04:51,939 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:04:52,045 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:04:52,054 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 12:04:52,058 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:04:52,059 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 12:07:25,796 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:07:37,844 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:07:37,845 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:07:37,846 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 12:07:37,847 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중...
+2026-02-23 12:07:37,848 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:07:37,848 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:07:37,848 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:07:37,881 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:07:37,883 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_120737.json
+2026-02-23 12:07:37,884 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:07:37,884 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:07:37,930 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:07:37,931 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 12:07:37,931 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:07:37,931 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 12:10:55,251 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:12:19,971 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:12:19,972 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:12:19,973 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 12:12:30,032 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 12:12:30,036 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:12:30,037 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:12:30,037 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:12:30,108 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:12:30,111 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_121230.json
+2026-02-23 12:12:30,111 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:12:30,113 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:12:30,171 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.xlsx
+2026-02-23 12:12:30,171 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 12:12:30,173 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.xlsx
+2026-02-23 12:12:30,173 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 12:27:11,886 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:28:16,848 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:30:03,970 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:32:48,587 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:33:21,533 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:33:21,534 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:33:21,535 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 12:33:31,641 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 12:33:31,642 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:33:31,643 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:33:31,644 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:33:31,678 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:33:31,682 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_123331.json
+2026-02-23 12:33:31,690 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:33:31,707 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:33:31,718 - RFQ-to-Excel - ERROR - 엑셀 변환 중 로직 에러 발생: [Errno 13] Permission denied: 'output\\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.xlsx'
+2026-02-23 12:33:31,720 - RFQ-to-Excel - ERROR - 프로세스 중 시스템 오류 발생: 정형 데이터를 Excel 파일로 출력하는데 실패했습니다.
+2026-02-23 12:33:31,726 - RFQ-to-Excel - CRITICAL - 상세 에러 내역:
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\excel_generator.py", line 42, in generate_excel
+    with pd.ExcelWriter(file_path, engine='openpyxl') as writer:
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\pandas\io\excel\_openpyxl.py", line 61, in __init__
+    super().__init__(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\pandas\io\excel\_base.py", line 1246, in __init__
+    self._handles = get_handle(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\pandas\io\common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+PermissionError: [Errno 13] Permission denied: 'output\\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.xlsx'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 123, in process_rfq_workflow
+    excel_file_path = excel_gen.generate_excel(structured_data, output_filename=output_name)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\excel_generator.py", line 85, in generate_excel
+    raise RuntimeError("정형 데이터를 Excel 파일로 출력하는데 실패했습니다.") from e
+RuntimeError: 정형 데이터를 Excel 파일로 출력하는데 실패했습니다.
+2026-02-23 12:36:08,270 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:36:25,459 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:36:25,459 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:36:25,460 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 12:36:25,461 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 12:36:25,461 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:36:25,461 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:36:25,462 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:36:25,487 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:36:25,491 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_123625.json
+2026-02-23 12:36:25,491 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:36:25,491 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:36:25,536 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:36:25,536 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 12:36:25,537 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_sample_rfq.xlsx
+2026-02-23 12:36:25,537 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 12:37:26,480 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:37:55,720 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:37:55,723 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:37:55,726 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 12:38:05,407 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 12:38:05,409 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:38:05,410 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:38:05,410 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 12:38:05,434 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 12:38:05,442 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_123805.json
+2026-02-23 12:38:05,445 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 12:38:05,447 - RFQ-to-Excel - INFO - 데이터 3건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 12:38:05,452 - RFQ-to-Excel - WARNING - 원본 엑셀 파일이 열려있거나 접근이 제한되어, 새로운 이름으로 우회 저장합니다: RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905_20260223_123805.xlsx
+2026-02-23 12:38:05,512 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905_20260223_123805.xlsx
+2026-02-23 12:38:05,515 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 12:38:05,518 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905_20260223_123805.xlsx
+2026-02-23 12:38:05,525 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 12:43:47,018 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:57:55,200 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 12:58:29,223 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 12:58:29,224 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 12:58:29,226 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 12:58:38,988 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 12:58:38,989 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 12:58:38,991 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 12:58:38,991 - RFQ-to-Excel - INFO - 데이터 추출 완료. 사용자의 항목 선별(Confirmation)을 대기합니다...
+2026-02-23 12:59:04,778 - RFQ-to-Excel - WARNING - 모든 데이터가 제외되었거나 사용자가 프로세스를 취소했습니다.
+2026-02-23 12:59:04,781 - RFQ-to-Excel - ERROR - 프로세스 중 시스템 오류 발생: 사용자에 의해 엑셀 변환 작업이 취소되었습니다.
+2026-02-23 12:59:04,786 - RFQ-to-Excel - CRITICAL - 상세 에러 내역:
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 118, in process_rfq_workflow
+    raise ValueError("사용자에 의해 엑셀 변환 작업이 취소되었습니다.")
+ValueError: 사용자에 의해 엑셀 변환 작업이 취소되었습니다.
+2026-02-23 14:29:12,513 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 14:29:44,664 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 14:29:44,666 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 14:29:44,666 - RFQ-to-Excel - INFO - 일반 텍스트 추출 시작: sample_rfq.txt
+2026-02-23 14:29:44,672 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 14:29:44,672 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 14:29:44,672 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 14:29:44,672 - RFQ-to-Excel - INFO - 데이터 추출 완료. 사용자의 항목 선별(Confirmation)을 대기합니다...
+2026-02-23 14:29:44,673 - RFQ-to-Excel - ERROR - 프로세스 중 시스템 오류 발생: 'cp949' codec can't encode character '\U0001f449' in position 2: illegal multibyte sequence
+2026-02-23 14:29:44,673 - RFQ-to-Excel - CRITICAL - 상세 에러 내역:
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 115, in process_rfq_workflow
+    structured_data = confirmation_callback(structured_data)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 160, in cli_confirmation
+    choice = input("\n👉 이 항목을 엑셀에 포함하시겠습니까? (Y/n, 종료=q): ").strip().lower()
+UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f449' in position 2: illegal multibyte sequence
+2026-02-23 14:31:00,564 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 14:31:49,071 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 14:31:49,072 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 14:31:49,072 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 14:31:58,659 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 14:31:58,661 - RFQ-to-Excel - INFO - API 키가 임시값이므로 Mock(가상) 데이터를 반환하여 파이프라인 테스트를 진행합니다.
+2026-02-23 14:31:58,661 - RFQ-to-Excel - INFO - 정형 데이터 3건 추출 완료.
+2026-02-23 14:31:58,661 - RFQ-to-Excel - INFO - 데이터 추출 완료. 사용자의 항목 선별(Confirmation)을 대기합니다...
+2026-02-23 14:32:07,509 - RFQ-to-Excel - WARNING - 모든 데이터가 제외되었거나 사용자가 프로세스를 취소했습니다.
+2026-02-23 14:32:07,509 - RFQ-to-Excel - ERROR - 프로세스 중 시스템 오류 발생: 사용자에 의해 엑셀 변환 작업이 취소되었습니다.
+2026-02-23 14:32:07,510 - RFQ-to-Excel - CRITICAL - 상세 에러 내역:
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 118, in process_rfq_workflow
+    raise ValueError("사용자에 의해 엑셀 변환 작업이 취소되었습니다.")
+ValueError: 사용자에 의해 엑셀 변환 작업이 취소되었습니다.
+2026-02-23 14:47:41,723 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 14:49:03,182 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 14:49:03,183 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 14:49:03,184 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 14:49:13,299 - RFQ-to-Excel - INFO - PDF에서 추출한 전체 텍스트를 다음 경로에 저장했습니다: output\FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.txt
+2026-02-23 14:49:13,300 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 14:49:13,301 - RFQ-to-Excel - WARNING - API 키가 임시값입니다. 실제 분석을 위해서는 올바른 키를 .env 에 입력해야 합니다.
+2026-02-23 14:49:13,301 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (1/3)
+2026-02-23 14:49:13,866 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+2026-02-23 14:49:13,866 - RFQ-to-Excel - INFO - 1초 후 재시도합니다...
+2026-02-23 14:49:14,868 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (2/3)
+2026-02-23 14:49:15,020 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+2026-02-23 14:49:15,020 - RFQ-to-Excel - INFO - 2초 후 재시도합니다...
+2026-02-23 14:49:17,021 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (3/3)
+2026-02-23 14:49:17,158 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+2026-02-23 14:49:17,159 - RFQ-to-Excel - CRITICAL - 최대 재시도 횟수 초과. 응답을 받을 수 없습니다.
+2026-02-23 14:49:17,159 - RFQ-to-Excel - ERROR - 프로세스 중 시스템 오류 발생: Gemini API 통신 최종 실패
+2026-02-23 14:49:17,160 - RFQ-to-Excel - CRITICAL - 상세 에러 내역:
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\grpc\_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.INVALID_ARGUMENT
+	details = "API key not valid. Please pass a valid API key."
+	debug_error_string = "UNKNOWN:Error received from peer ipv4:142.251.118.95:443 {grpc_message:"API key not valid. Please pass a valid API key.", grpc_status:3}"
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 39, in analyze_text
+    response = self.model.generate_content(prompt)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 830, in generate_content
+    response = rpc(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.InvalidArgument: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 115, in process_rfq_workflow
+    structured_data = gemini.extract_structured_data(raw_text)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 89, in extract_structured_data
+    raw_response = self.analyze_text(prompt)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 54, in analyze_text
+    raise RuntimeError("Gemini API 통신 최종 실패") from e
+RuntimeError: Gemini API 통신 최종 실패
+2026-02-23 15:03:58,481 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 15:04:49,395 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 15:04:49,396 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 15:04:49,397 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 15:04:59,135 - RFQ-to-Excel - INFO - PDF에서 추출한 전체 텍스트를 다음 경로에 저장했습니다: output\FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.txt
+2026-02-23 15:04:59,137 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 15:04:59,137 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (1/3)
+2026-02-23 15:04:59,644 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-02-23 15:04:59,644 - RFQ-to-Excel - INFO - 1초 후 재시도합니다...
+2026-02-23 15:05:00,645 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (2/3)
+2026-02-23 15:05:00,825 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-02-23 15:05:00,825 - RFQ-to-Excel - INFO - 2초 후 재시도합니다...
+2026-02-23 15:05:02,827 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (3/3)
+2026-02-23 15:05:02,994 - RFQ-to-Excel - ERROR - Gemini API 통신 에러 발생: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-02-23 15:05:02,994 - RFQ-to-Excel - CRITICAL - 최대 재시도 횟수 초과. 응답을 받을 수 없습니다.
+2026-02-23 15:05:02,994 - RFQ-to-Excel - ERROR - 프로세스 중 시스템 오류 발생: Gemini API 통신 최종 실패
+2026-02-23 15:05:02,995 - RFQ-to-Excel - CRITICAL - 상세 에러 내역:
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\grpc\_channel.py", line 1159, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.NOT_FOUND
+	details = "models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods."
+	debug_error_string = "UNKNOWN:Error received from peer ipv4:172.217.213.95:443 {grpc_status:5, grpc_message:"models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods."}"
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 39, in analyze_text
+    response = self.model.generate_content(prompt)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 830, in generate_content
+    response = rpc(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\venv\lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\main.py", line 115, in process_rfq_workflow
+    structured_data = gemini.extract_structured_data(raw_text)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 89, in extract_structured_data
+    raw_response = self.analyze_text(prompt)
+  File "C:\Users\A\Documents\AG Code\RFQ-to-Excel\gemini_client.py", line 54, in analyze_text
+    raise RuntimeError("Gemini API 통신 최종 실패") from e
+RuntimeError: Gemini API 통신 최종 실패
+2026-02-23 15:11:14,630 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 15:11:46,868 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 15:11:46,869 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 15:11:46,870 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/파일런 진동시험 고정구/RFQ/FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.pdf
+2026-02-23 15:11:56,505 - RFQ-to-Excel - INFO - PDF에서 추출한 전체 텍스트를 다음 경로에 저장했습니다: output\FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905.txt
+2026-02-23 15:11:56,507 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 15:11:56,507 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (1/3)
+2026-02-23 15:14:39,067 - RFQ-to-Excel - INFO - Gemini API 응답 성공.
+2026-02-23 15:14:39,069 - RFQ-to-Excel - INFO - 정형 데이터 133건 추출 완료.
+2026-02-23 15:14:39,069 - RFQ-to-Excel - INFO - 데이터 추출 완료. 사용자의 항목 선별(Confirmation)을 대기합니다...
+2026-02-23 15:15:30,166 - RFQ-to-Excel - INFO - 최종적으로 130건의 데이터를 변환합니다.
+2026-02-23 15:15:30,166 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 15:15:30,287 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 15:15:30,299 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_151530.json
+2026-02-23 15:15:30,299 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 15:15:30,301 - RFQ-to-Excel - INFO - 데이터 130건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 15:15:30,305 - RFQ-to-Excel - WARNING - 원본 엑셀 파일이 열려있거나 접근이 제한되어, 새로운 이름으로 우회 저장합니다: RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905_20260223_151530.xlsx
+2026-02-23 15:15:30,663 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905_20260223_151530.xlsx
+2026-02-23 15:15:30,663 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 15:15:30,663 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_FA84ZB0097_KF-X 파일런 진동 시험 고정구 구매사양서_업체 배포용_190905_20260223_151530.xlsx
+2026-02-23 15:15:30,667 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======
+2026-02-23 16:46:26,634 - RFQ-to-Excel - INFO - 환경 설정 로드 및 검증 완료.
+2026-02-23 16:50:15,499 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 5단계 프로세스 시작 ======
+2026-02-23 16:50:15,501 - RFQ-to-Excel - INFO - Step 2: PDF Parsing을 통한 데이터 객체화 진행
+2026-02-23 16:50:15,503 - RFQ-to-Excel - INFO - PDF 텍스트 및 표 추출 시작 (pdfplumber 활용): D:/Windas/KAI/착륙장치 장착부 시험 고정구/RFQ/FA84ZB0083_KF-X 주착륙장치 장착부 정적시험 고정구 구매사양서_Rev_A_본문.pdf
+2026-02-23 16:50:26,476 - RFQ-to-Excel - INFO - PDF에서 추출한 전체 텍스트를 다음 경로에 저장했습니다: output\FA84ZB0083_KF-X 주착륙장치 장착부 정적시험 고정구 구매사양서_Rev_A_본문.txt
+2026-02-23 16:50:26,481 - RFQ-to-Excel - INFO - Step 3: Gemini Pro AI 리스크 분석 및 Countermeasure 생성 중... (최대 1분 소요)
+2026-02-23 16:50:26,482 - RFQ-to-Excel - INFO - Gemini API 요청 시도 (1/3)
+2026-02-23 16:53:49,098 - RFQ-to-Excel - INFO - Gemini API 응답 성공.
+2026-02-23 16:53:49,125 - RFQ-to-Excel - INFO - 정형 데이터 160건 추출 완료.
+2026-02-23 16:53:49,129 - RFQ-to-Excel - INFO - 데이터 추출 완료. 사용자의 항목 선별(Confirmation)을 대기합니다...
+2026-02-23 16:54:15,288 - RFQ-to-Excel - INFO - 최종적으로 160건의 데이터를 변환합니다.
+2026-02-23 16:54:15,307 - RFQ-to-Excel - INFO - Storage API 저장 요청 중...
+2026-02-23 16:54:15,352 - RFQ-to-Excel - ERROR - Storage API 통신 실패: HTTPSConnectionPool(host='api.antigravity.internal', port=443): Max retries exceeded with url: /storage (Caused by NameResolutionError("HTTPSConnection(host='api.antigravity.internal', port=443): Failed to resolve 'api.antigravity.internal' ([Errno 11001] getaddrinfo failed)"))
+2026-02-23 16:54:15,367 - RFQ-to-Excel - WARNING - 데이터 통신 실패로 로컬 경로에 안전 백업 완료: backups\rfq_backup_20260223_165415.json
+2026-02-23 16:54:15,368 - RFQ-to-Excel - INFO - Step 4: Excel Engine 데이터프레임 변환 및 스타일링...
+2026-02-23 16:54:15,373 - RFQ-to-Excel - INFO - 데이터 160건 엑셀 변환 (스타일링 포함) 준비 중...
+2026-02-23 16:54:15,912 - RFQ-to-Excel - INFO - 정형 데이터 Excel 생성 완료: output\RFQ_Result_FA84ZB0083_KF-X 주착륙장치 장착부 정적시험 고정구 구매사양서_Rev_A_본문.xlsx
+2026-02-23 16:54:15,914 - RFQ-to-Excel - INFO - Step 5: 프로세스 완료. 최종 엑셀 파일이 준비되었습니다.
+2026-02-23 16:54:15,916 - RFQ-to-Excel - INFO - 👉 [Output Link] File Path: C:\Users\A\Documents\AG Code\RFQ-to-Excel\output\RFQ_Result_FA84ZB0083_KF-X 주착륙장치 장착부 정적시험 고정구 구매사양서_Rev_A_본문.xlsx
+2026-02-23 16:54:15,928 - RFQ-to-Excel - INFO - ====== RFQ-to-Excel 프로세스 정상 종료 ======

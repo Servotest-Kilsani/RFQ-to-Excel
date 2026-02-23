@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFQ-to-Excel 시스템 플로우 차트</title>
+    <!-- Mermaid.js 라이브러리 로드 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .mermaid-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧠 RFQ-to-Excel 제어 로직 플로우 차트</h1>
+    
+    <div class="mermaid-container">
+        <div class="mermaid">
+        graph TD
+            %% 노드 스타일 정의
+            classDef userAction fill:#f9f,stroke:#333,stroke-width:2px;
+            classDef process fill:#bbf,stroke:#333,stroke-width:2px;
+            classDef decision fill:#ffb,stroke:#333,stroke-width:2px;
+            classDef data fill:#dfd,stroke:#333,stroke-width:2px;
+            classDef error fill:#fbb,stroke:#f00,stroke-width:2px;
+
+            %% 메인 플로우
+            Start([프로그램 시작]) --> SelectFile[사용자 파일 선택<br>.pdf, .txt, .md]:::userAction
+            SelectFile --> CheckFile{파일인가?<br>오프라인 로컬 확인}:::decision
+            
+            CheckFile -- Yes --> Parser[Step 2: 파일 파싱 시작<br>extract_text_from_file]:::process
+            CheckFile -- No --> CheckStorage{Storage API<br>파일인가?}:::decision
+            CheckStorage -- Yes --> DownloadAPI[Step 1: Storage 문서 다운로드]:::process
+            DownloadAPI --> Parser
+            CheckStorage -- No --> Err1[경고: 파일 없음]:::error
+
+            %% 텍스트 추출 프로세스
+            Parser --> ExtractPDF{확장자가<br>.pdf 인가?}:::decision
+            ExtractPDF -- Yes --> Plumber[pdfplumber를 통한 텍스트 및 표 추출<br>레이아웃 유지]:::process
+            ExtractPDF -- No --> TxtReader[일반 텍스트 읽기]:::process
+            
+            Plumber --> SaveTxt[원본 텍스트 txt 파일로 저장<br>output/ 백업]:::data
+            TxtReader --> SaveTxt
+            
+            %% AI 분석 파이프라인
+            SaveTxt --> GeminiAPI[Step 3: Gemini 2.5 Flash API 호출<br>요구사항 리스크 분석 및 대응책 생성]:::process
+            
+            GeminiAPI --> DataCheck{데이터 추출<br>성공?}:::decision
+            DataCheck -- No 에러/RateLimit --> Retry[지수 백오프 기반 재시도 로직<br>최대 N회]:::process
+            Retry --> GeminiAPI
+            
+            DataCheck -- Yes --> UserConfirm[사용자 검토 대기<br>GUI: show_confirmation_dialog]:::userAction
+            
+            UserConfirm --> ConfirmCheck{항목 선택 및<br>승인 완료?}:::decision
+            ConfirmCheck -- 취소 --> Err2[사용자 취소 프로세스 종료]:::error
+            ConfirmCheck -- 승인 --> SaveStorage[Storage API 백업 저장<br>save_data]:::data
+            
+            %% 엑셀 생성 및 종료
+            SaveStorage --> ExcelGen[Step 4: Excel Engine 동작<br>DataFrame 변환 및 스타일링]:::process
+            ExcelGen --> FinalOutput[Step 5: 엑셀 파일.xlsx 생성 완료]:::data
+            
+            FinalOutput --> GUIUpdate[GUI 진행률 100% 업데이트 및 <br>결과 폴더 열기 버튼 활성화]:::process
+            GUIUpdate --> End([프로세스 정상 종료])
+        </div>
+    </div>
+
+</body>
+</html>
